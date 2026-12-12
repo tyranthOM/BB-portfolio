@@ -9,6 +9,7 @@ import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
   { name: "HOME", href: "/" },
   { name: "PROJECTS", href: "/projects" },
+  { name: "COMMERCIAL", href: "/#commercial" },
   { name: "RESUME", href: "/resume" },
   { name: "CONTACT", href: "/contact" },
 ];
