@@ -10,7 +10,7 @@ export function ContactCta() {
     <section className="py-20 bg-primary text-primary-foreground border-b border-border">
       <div className="container mx-auto px-6 max-w-4xl text-center">
         <span className="font-mono text-xs uppercase tracking-widest text-secondary block mb-3">
-          [ 04 // NEXT STEP ]
+          [ 05 // NEXT STEP ]
         </span>
         <h2 className="text-3xl sm:text-5xl font-syne font-extrabold uppercase leading-tight">
           LOOKING FOR A PRODUCT BUILDER OR{" "}

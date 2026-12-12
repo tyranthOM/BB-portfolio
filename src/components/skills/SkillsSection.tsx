@@ -20,7 +20,7 @@ export function SkillsSection() {
     <section className="py-20 border-b border-border bg-background/50">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="mb-10 pb-4 border-b border-border">
-          <span className="mono-tag block mb-1">[ 03 // DEFENSIBLE CAPABILITIES ]</span>
+          <span className="mono-tag block mb-1">[ 04 // DEFENSIBLE CAPABILITIES ]</span>
           <h2 className="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-foreground">
             CORE <span className="font-playfair italic font-normal text-secondary lowercase">skills & toolset</span>
           </h2>

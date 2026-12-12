@@ -28,6 +28,20 @@ export interface LeadershipExperience {
   bullets: string[];
 }
 
+export interface CommercialBuild {
+  id: string;
+  title: string;
+  client: string;
+  engagementType: string;
+  year: string;
+  summary: string;
+  impact?: string;
+  stack: string[];
+  liveUrl?: string;
+  caseStudySlug?: string;
+  status: "LIVE" | "PENDING_LINK";
+}
+
 export const PERSONAL_INFO = {
   name: "Om Bhalerao",
   fullName: "Om Kundalik Bhalerao",
@@ -246,5 +260,61 @@ export const SKILLS_GROUPS = [
       "C++20",
       "Git / GitHub",
     ],
+  },
+];
+
+export const COMMERCIAL_BUILDS: CommercialBuild[] = [
+  {
+    id: "comm-la-roche",
+    title: "Cafe La Roche",
+    client: "Partners Beverages and Solutions",
+    engagementType: "PAID CLIENT ENGAGEMENT // ₹17,500",
+    year: "2025",
+    summary:
+      "End-to-end campus canteen pre-ordering web platform with institutional auth (@sakec.ac.in), live Razorpay checkout, and WebSocket kitchen token dispatch.",
+    impact: "Serving 500–700 students daily · Saves ~20 minutes wait time per order",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "WebSockets"],
+    liveUrl: "https://larochecafe.in",
+    caseStudySlug: "cafe-la-roche",
+    status: "LIVE",
+  },
+  {
+    id: "comm-shree-interior",
+    title: "Shree Interior Civil Contractor",
+    client: "Shree Interior Civil Contractor · Kalyan-Dombivli",
+    engagementType: "COMMERCIAL BUSINESS SITE",
+    year: "2026",
+    summary:
+      "Dedicated contractor storefront showcasing Domal aluminium sliding windows, MS safety fabrication, modular kitchen trolleys, and BWP custom wardrobes across Thane & MMR.",
+    impact: "Direct on-site measurement request workflow & mobile click-to-call conversion",
+    stack: ["Responsive Web", "Service Catalog", "Lead Capture", "MMR Local SEO"],
+    liveUrl: "https://shree-navy.vercel.app/",
+    status: "LIVE",
+  },
+  {
+    id: "comm-civil-quotation",
+    title: "Civil Quotation Maker",
+    client: "Shree Interior Civil Contractor",
+    engagementType: "CUSTOM BILLING & QUOTATION TOOL",
+    year: "2026",
+    summary:
+      "Installable PWA quotation generator built for civil contractors to itemize site works, compute dynamic discounts and totals in ₹, store client profiles/drafts, export PDFs, and share quotes directly to WhatsApp.",
+    impact: "1-click PDF generation, offline draft persistence & WhatsApp client dispatch",
+    stack: ["Installable PWA", "PDF Export", "WhatsApp Integration", "Local Persistence"],
+    liveUrl: "https://civil-contractor-quotation.vercel.app/",
+    status: "LIVE",
+  },
+  {
+    id: "comm-ujwala-roadways",
+    title: "Ujwala Roadways — Running Remaining",
+    client: "Ujwala Roadways Transport & Logistics",
+    engagementType: "LOGISTICS OPERATIONS APP",
+    year: "2026",
+    summary:
+      "Installable transport & dispatch operations log enabling multi-company, multi-party bill tracking, bale count entry, transport LR recording, and instant loading invoice generation.",
+    impact: "Streamlines daily company-wise party dispatch logs and loading invoices offline-first",
+    stack: ["Next.js", "Installable PWA", "Loading Invoice", "Browser Storage"],
+    liveUrl: "https://ujwala-roadways.vercel.app/",
+    status: "LIVE",
   },
 ];

@@ -11,7 +11,7 @@ export function LeadershipSection() {
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-border">
           <div>
-            <span className="mono-tag block mb-1">[ 02 // LEADERSHIP & EXPERIENCE ]</span>
+            <span className="mono-tag block mb-1">[ 03 // LEADERSHIP & EXPERIENCE ]</span>
             <h2 className="text-3xl sm:text-4xl font-syne font-extrabold uppercase text-foreground">
               PROVEN <span className="font-playfair italic font-normal text-secondary lowercase">track record</span>
             </h2>
