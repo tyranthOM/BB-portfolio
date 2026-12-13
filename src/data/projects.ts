@@ -159,16 +159,19 @@ export const PROJECTS: Project[] = [
     category: "Systems",
     tag: "Storage Engine",
     oneLiner:
-      "Crash-resilient single-node LSM-tree storage engine for financial ledgers with WAL and Bloom filters.",
-    dates: "2025",
+      "Crash-resilient single-node C++20 LSM-tree storage engine with CRC32 WAL, XPRESS compression, and KST2 blocked SSTables.",
+    dates: "2026",
     role: "Systems Developer",
     problem:
-      "High-throughput transactional ledgers require high ingestion rates with strict crash resilience and quick recovery invariants.",
+      "Embedded ledger workloads need high batched ingestion throughput while guaranteeing zero silent corruption or lost acknowledged batches across sudden process termination.",
     solution:
-      "Single-node storage engine built with Write-Ahead Log (WAL) with CRC32 checksums, Bloom filters, and SkipList memtable.",
+      "Built a single-node C++20 engine with a CRC32-checksummed WAL (with XPRESS compression for batches >= 4 KiB), an arena-allocated SkipList memtable with tail pointers, and 32 KiB blocked KST2 SSTables with persisted 7-probe Bloom filters.",
+    keyDecisions:
+      "Forces fflush + _commit before publishing writes to memory, truncates torn WAL tails via _chsize_s while failing closed on corrupt complete frames, and runs SSTable block validation in parallel with WAL replay via std::async.",
     result:
-      "Processes 185k entries/sec with sub-12ms crash recovery [VERIFY: benchmark in README].",
-    stack: ["C++20", "SkipList", "Bloom Filters", "Write-Ahead Log"],
+      "Sustained 322,326 entries/s median throughput (2.39x over 134,675 baseline) in 256-entry batches and 15.762 ms median crash recovery (-91.6% from 188.500 ms) across 5 kill trials verifying all 65,536 rows.",
+    stack: ["C++20", "WAL + CRC32", "XPRESS", "Arena SkipList", "KST2 SSTables", "Bloom Filters"],
+    liveUrl: "https://krypton-kv.vercel.app",
     githubUrl: "https://github.com/tyranthOM/krypton-kv",
     featured: false,
   },

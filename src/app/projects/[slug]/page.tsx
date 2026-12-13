@@ -109,7 +109,18 @@ export default async function ProjectCaseStudyPage({
                   className="inline-flex items-center gap-2 px-4 py-2 border border-primary bg-primary text-primary-foreground font-mono text-xs font-bold uppercase hover:opacity-90 transition-opacity"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  LIVE APPLICATION (larochecafe.in)
+                  LIVE APPLICATION ({new URL(project.liveUrl).hostname})
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-border bg-card text-foreground font-mono text-xs font-bold uppercase hover:bg-muted transition-colors"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  GITHUB REPOSITORY
                 </a>
               )}
               {project.slug === "cafe-la-roche" && (
