@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Eye } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
-import { ProjectMediaWindow } from "@/components/projects/ProjectMediaWindow";
+import { GithubIcon } from "@/components/ui/SocialIcons";
 
 export function FeaturedProjects() {
   const featured = PROJECTS.filter((p) => p.featured);
@@ -30,23 +30,24 @@ export function FeaturedProjects() {
         </div>
 
         {/* 3 Featured Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((project) => (
             <div
               key={project.slug}
-              className="flex flex-col border border-border bg-card p-6 hover:border-secondary/60 transition-colors shadow-sm"
+              className="flex flex-col justify-between border border-border bg-card p-6 hover:border-secondary/60 transition-colors shadow-sm"
             >
-              {/* Top Copy Zone - Uniform min-height on desktop keeps media windows aligned to 0px */}
-              <div className="flex-1 flex flex-col lg:min-h-[284px]">
-                <div className="flex items-center justify-between mb-3 gap-2">
+              <div>
+                {/* Category & Badge */}
+                <div className="flex items-center justify-between mb-3">
                   <span className="mono-tag text-[10px] px-2 py-0.5 border border-border bg-muted/60">
                     {project.tag}
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground uppercase shrink-0">
+                  <span className="font-mono text-[10px] text-muted-foreground uppercase">
                     //{project.category}
                   </span>
                 </div>
 
+                {/* Project Title */}
                 <h3 className="text-2xl font-syne font-bold uppercase text-foreground">
                   <Link
                     href={`/projects/${project.slug}`}
@@ -56,30 +57,18 @@ export function FeaturedProjects() {
                   </Link>
                 </h3>
 
-                <p className="mt-3 text-sm text-foreground font-medium font-sans leading-relaxed line-clamp-3">
+                {/* One-Line Outcome with Numbers/Impact */}
+                <p className="mt-3 text-sm text-foreground font-medium font-sans leading-relaxed">
                   {project.oneLiner}
                 </p>
 
-                <p className="mt-2 text-xs text-muted-foreground font-sans leading-relaxed line-clamp-3">
+                {/* Key Result Summary */}
+                <p className="mt-2 text-xs text-muted-foreground font-sans leading-relaxed">
                   {project.result}
                 </p>
-              </div>
 
-              {/* Aligned Media + Tags + Action Zone */}
-              <div className="mt-5 space-y-4">
-                <ProjectMediaWindow
-                  compact
-                  windowTitle={project.windowTitle || `${project.slug} // demo`}
-                  videoUrl={project.videoUrl}
-                  lightVideoUrl={project.lightVideoUrl}
-                  darkVideoUrl={project.darkVideoUrl}
-                  introUrl={project.introUrl}
-                  docPreview={project.docPreview}
-                  videoBadge={project.videoBadge}
-                  cliLines={project.cliLines}
-                />
-
-                <div className="pt-3 border-t border-border flex flex-wrap gap-1.5 min-h-[66px] content-start">
+                {/* Tech Tags */}
+                <div className="mt-4 pt-3 border-t border-border flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
@@ -89,40 +78,41 @@ export function FeaturedProjects() {
                     </span>
                   ))}
                 </div>
+              </div>
 
-                <div className="pt-4 border-t border-border flex flex-wrap items-center gap-2">
+              {/* Action Buttons with Project's OWN Links Only */}
+              <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center gap-2">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-border bg-muted/50 hover:bg-muted text-foreground font-mono text-[11px] font-bold uppercase tracking-wider text-center transition-colors"
+                >
+                  CASE STUDY
+                  <ArrowUpRight className="w-3.5 h-3.5 text-secondary" />
+                </Link>
+
+                {project.slug === "bridge-it" && (
                   <Link
-                    href={`/projects/${project.slug}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-border bg-muted/50 hover:bg-muted text-foreground font-mono text-[11px] font-bold uppercase tracking-wider text-center transition-colors"
+                    href={`/projects/${project.slug}#dbt-paper`}
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-secondary/40 bg-secondary/15 text-secondary font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-secondary/25 transition-colors text-center"
+                    title="Read DBT Research Proposal Paper"
                   >
-                    CASE STUDY
-                    <ArrowUpRight className="w-3.5 h-3.5 text-secondary" />
+                    <Eye className="w-3.5 h-3.5" />
+                    PAPER
                   </Link>
+                )}
 
-                  {project.slug === "bridge-it" && (
-                    <Link
-                      href={`/projects/${project.slug}#dbt-paper`}
-                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-secondary/40 bg-secondary/15 text-secondary font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-secondary/25 transition-colors text-center"
-                      title="Read DBT Research Proposal Paper"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      PAPER
-                    </Link>
-                  )}
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-primary bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity text-center"
-                      title="Open Live Application"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      LIVE
-                    </a>
-                  )}
-                </div>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 border border-primary bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity text-center"
+                    title="Open Live Application"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    LIVE
+                  </a>
+                )}
               </div>
             </div>
           ))}

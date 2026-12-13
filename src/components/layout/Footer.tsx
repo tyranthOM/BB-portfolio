@@ -4,7 +4,6 @@ import React from "react";
 import { PERSONAL_INFO } from "@/data/projects";
 import { Mail, FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
-import { ObLogo } from "@/components/ui/BrandLogos";
 
 export function Footer() {
   return (
@@ -13,20 +12,17 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-10">
           {/* Left Brand */}
           <div className="max-w-md">
-            <div className="flex items-center gap-2.5">
-              <ObLogo size={26} />
-              <h3 className="font-syne font-extrabold text-2xl uppercase tracking-wider text-foreground">
-                {PERSONAL_INFO.name}
-              </h3>
-            </div>
-            <p className="mt-1.5 text-xs font-mono uppercase tracking-wider text-secondary font-medium">
+            <h3 className="font-syne font-extrabold text-2xl uppercase tracking-wider text-foreground">
+              {PERSONAL_INFO.name}
+            </h3>
+            <p className="mt-1 text-xs font-mono uppercase tracking-wider text-secondary font-medium">
               {PERSONAL_INFO.headline}
             </p>
             <p className="mt-2 text-xs font-sans text-muted-foreground">
               {PERSONAL_INFO.aboutText}
             </p>
             <p className="mt-3 font-mono text-[11px] text-muted-foreground italic">
-              &ldquo;{PERSONAL_INFO.funFact}&rdquo;
+              ☕ &ldquo;{PERSONAL_INFO.funFact}&rdquo;
             </p>
           </div>
 

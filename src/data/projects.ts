@@ -17,21 +17,6 @@ export interface Project {
   liveUrl?: string;
   featured: boolean;
   image?: string;
-  videoUrl?: string;
-  lightVideoUrl?: string;
-  darkVideoUrl?: string;
-  introUrl?: string;
-  docPreview?: {
-    subtitle: string;
-    title: string;
-    meta: string;
-    href: string;
-  };
-  videoBadge?: string;
-  windowTitle?: string;
-  installCmd?: string;
-  highlights?: string[];
-  cliLines?: string[];
   skillsShown?: string[];
   note?: string;
 }
@@ -55,12 +40,6 @@ export interface CommercialBuild {
   liveUrl?: string;
   caseStudySlug?: string;
   status: "LIVE" | "PENDING_LINK";
-  videoUrl?: string;
-  lightVideoUrl?: string;
-  darkVideoUrl?: string;
-  windowTitle?: string;
-  videoBadge?: string;
-  cliLines?: string[];
 }
 
 export const PERSONAL_INFO = {
@@ -109,54 +88,28 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "WebSockets"],
     liveUrl: "https://larochecafe.in",
     githubUrl: "https://github.com/tyranthOM/la-roche-cafe",
-    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
-    windowTitle: "laroche // cafe",
-    videoBadge: "SOCKET.IO · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/la-roche-cafe.git",
-    highlights: ["SAKEC SSO", "Razorpay tokens", "Live kitchen sync"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/la-roche-cafe.git",
-      "$ npm run dev",
-      "-> Campus storefront ready with @sakec.ac.in verification",
-      "-> Kitchen Socket.IO screen synced for instant pickup tokens",
-    ],
     featured: true,
   },
   {
     slug: "bridge-it",
     title: "Bridge IT",
     category: "AI",
-    tag: "DBT Research Proposal & Paper",
+    tag: "AgriTech & AI Marketplace",
     oneLiner:
-      "Research document and economic model for an AgriTech marketplace protecting the farmer's minimum price floor.",
+      "Farm to boardroom. A marketplace where AI negotiates prices without ever going below the farmer's floor.",
     dates: "Jan 2025 to Apr 2025",
-    role: "Team Lead & Research Curator (6-member team across platform architecture, research paper, and field outreach)",
+    datesNote: "[VERIFY: before Aug 2025 college start; pre-college research proposal]",
+    role: "Team Lead & Research Curator (6-member team across platform development, research and field outreach)",
     problem:
-      "Farmers sell through intermediaries who distort prices, while industrial buyers lack direct verified farm-gate sourcing.",
+      "Farmers sell through intermediaries who distort prices, and industrial buyers struggle to discover and buy directly.",
     solution:
-      "Authored a formal research proposal and technical specification for a dual-portal marketplace with a bounded AI negotiation agent and multilingual support.",
+      "Dual-portal marketplace (farmer and buyer) with an AI negotiation chatbot, produce listing and digital payments. Multilingual, low-bandwidth support for rural deployment.",
     keyDecisions:
-      "Protected minimum price floor defined formally as cultivation cost plus a 20-30% fair-return margin enforced as a hard constraint.",
+      "Protected minimum price. The floor is cultivation cost plus a 20-30% fair-return margin, enforced as a hard limit during AI negotiation.",
     result:
-      "Research proposal paper submitted to the Biotech-KISAN Hub (DBT, Govt. of India) covering 12 agricultural supply chains, cost-plus-margin logic, and rollout phases.",
-    stack: ["Research Paper", "Python", "DBT Biotech-KISAN"],
+      "Research proposal submitted and pitched to the Biotech-KISAN Hub (DBT, Govt. of India). 12 agricultural supply chains mapped. Working prototype built.",
+    stack: ["Python", "AI Negotiation Chatbot", "Multilingual Web"],
     githubUrl: "https://github.com/tyranthOM/Bridge-IT",
-    windowTitle: "bridge // paper",
-    videoBadge: "RESEARCH DOC",
-    installCmd: "git clone https://github.com/tyranthOM/Bridge-IT.git",
-    highlights: ["Govt. Research Paper", "DBT Biotech-KISAN", "12 supply chains"],
-    docPreview: {
-      subtitle: "DBT Biotech-KISAN Research Document",
-      title: "Bridge IT: Restructuring Rural Economics",
-      meta: "Submitted Proposal Paper · 12 Supply Chains · Hard Margin Constraint",
-      href: "/projects/bridge-it#dbt-paper",
-    },
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/Bridge-IT.git",
-      "-> Research Proposal: Govt. of India DBT Biotech-KISAN Hub",
-      "-> Protected floor formula: cost + 20-30% fair margin",
-      "-> Full paper readable at /projects/bridge-it#dbt-paper",
-    ],
     featured: true,
   },
   {
@@ -180,20 +133,6 @@ export const PROJECTS: Project[] = [
     stack: ["React", "TypeScript", "PDF.js", "Chrome Extension V3", "JSZip"],
     liveUrl: "https://scamyyy.vercel.app/",
     githubUrl: "https://github.com/tyranthOM/scamyyy",
-    videoUrl: "/videos/iloveswap-light.mp4",
-    lightVideoUrl: "/videos/iloveswap-light.mp4",
-    darkVideoUrl: "/videos/iloveswap-dark.mp4",
-    introUrl: "https://scamyyy.vercel.app/intro",
-    windowTitle: "iloveswap // demo",
-    videoBadge: "WASM · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/scamyyy.git",
-    highlights: ["100% client-side", "no server calls", "OpenXML (.docx)"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/scamyyy.git",
-      "$ npm run dev",
-      "-> PDF.js + OpenXML worker initialized locally",
-      "-> Interactive intro live at scamyyy.vercel.app/intro",
-    ],
     featured: true,
   },
   {
@@ -212,16 +151,6 @@ export const PROJECTS: Project[] = [
     framing: "Fintech engineering depth. A supporting project showcasing systems rigor.",
     stack: ["C++20", "POSIX Sockets", "FIX 4.4"],
     githubUrl: "https://github.com/tyranthOM/aegis-engine",
-    windowTitle: "aegis // match",
-    videoBadge: "C++20 · FIX 4.4",
-    installCmd: "git clone https://github.com/tyranthOM/aegis-engine.git",
-    highlights: ["Zero heap hot path", "Lock-free ring", "FIX 4.4 parser"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/aegis-engine.git",
-      "$ g++ -std=c++20 -O3 main.cpp -o aegis",
-      "-> Cache-aligned price ladder initialized",
-      "-> Deterministic price-time order matching online",
-    ],
     featured: false,
   },
   {
@@ -230,31 +159,17 @@ export const PROJECTS: Project[] = [
     category: "Systems",
     tag: "Storage Engine",
     oneLiner:
-      "Crash-resilient single-node C++20 LSM-tree storage engine with CRC32 WAL, XPRESS compression, and KST2 blocked SSTables.",
-    dates: "2026",
+      "Crash-resilient single-node LSM-tree storage engine for financial ledgers with WAL and Bloom filters.",
+    dates: "2025",
     role: "Systems Developer",
     problem:
-      "Embedded ledger workloads need high batched ingestion throughput while guaranteeing zero silent corruption or lost acknowledged batches across sudden process termination.",
+      "High-throughput transactional ledgers require high ingestion rates with strict crash resilience and quick recovery invariants.",
     solution:
-      "Built a single-node C++20 engine with a CRC32-checksummed WAL (with XPRESS compression for batches >= 4 KiB), an arena-allocated SkipList memtable with tail pointers, and 32 KiB blocked KST2 SSTables with persisted 7-probe Bloom filters.",
-    keyDecisions:
-      "Forces fflush + _commit before publishing writes to memory, truncates torn WAL tails via _chsize_s while failing closed on corrupt complete frames, and runs SSTable block validation in parallel with WAL replay via std::async.",
+      "Single-node storage engine built with Write-Ahead Log (WAL) with CRC32 checksums, Bloom filters, and SkipList memtable.",
     result:
-      "Sustained 322,326 entries/s median throughput (2.39x over 134,675 baseline) in 256-entry batches and 15.762 ms median crash recovery (-91.6% from 188.500 ms) across 5 kill trials verifying all 65,536 rows.",
-    stack: ["C++20", "WAL + CRC32", "XPRESS", "Arena SkipList", "KST2 SSTables", "Bloom Filters"],
-    liveUrl: "https://krypton-kv.vercel.app",
+      "Processes 185k entries/sec with sub-12ms crash recovery [VERIFY: benchmark in README].",
+    stack: ["C++20", "SkipList", "Bloom Filters", "Write-Ahead Log"],
     githubUrl: "https://github.com/tyranthOM/krypton-kv",
-    videoUrl: "https://krypton-kv.vercel.app/promo.mp4",
-    windowTitle: "krypton // kv",
-    videoBadge: "C++20 · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/krypton-kv.git",
-    highlights: ["CRC32 WAL", "322,326 entries/s", "Win32 + POSIX"],
-    cliLines: [
-      "$ g++ -std=c++20 -O2 -DNDEBUG main.cpp -lz -o krypton",
-      "$ ./krypton put ledger txn-0001 \"USD 42.50\"",
-      "$ ./krypton get ledger txn-0001",
-      "USD 42.50",
-    ],
     featured: false,
   },
   {
@@ -274,199 +189,6 @@ export const PROJECTS: Project[] = [
     skillsShown: ["Scripting", "Scheduling", "Git & GitHub APIs"],
     stack: ["Python", "Git API", "Automation CLI"],
     githubUrl: "https://github.com/tyranthOM/commitor",
-    windowTitle: "commitor // cli",
-    videoBadge: "PYTHON · GIT",
-    installCmd: "git clone https://github.com/tyranthOM/commitor.git",
-    highlights: ["Python CLI", "GitHub API", "Scheduled tasks"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/commitor.git",
-      "$ python commitor.py --schedule",
-      "-> Queued scheduled git dispatch via GitHub API",
-    ],
-    featured: false,
-  },
-  {
-    slug: "echoes-of-india",
-    title: "Echoes of India",
-    category: "AI",
-    tag: "AI Acoustic Revival",
-    oneLiner:
-      "Digital museum and Web Audio physical modeling platform reconstructing rare Indian historical instruments.",
-    dates: "2026",
-    role: "Full-Stack & Audio Systems",
-    problem:
-      "Rare and near-extinct Indian musical instruments remain confined to museum displays or classical treatises without accessible interactive sound.",
-    solution:
-      "Pairs a FastAPI vision and RAG service grounded in classical treatises with a React 19 studio and Web Audio procedural synthesis engine.",
-    result:
-      "Interactive cultural archive, virtual play studio, falling-tile rhythm mode, and live demo player deployed on Vercel.",
-    skillsShown: ["Web Audio DSP", "FastAPI & React", "Treatise RAG"],
-    stack: ["React 19", "TypeScript", "Vite", "FastAPI", "Web Audio API"],
-    githubUrl: "https://github.com/ranjeet-e/echoes-from-india",
-    liveUrl: "https://echoes-from-india.vercel.app",
-    videoUrl: "https://echoes-of-india-sigma.vercel.app/promo.mp4",
-    windowTitle: "echoes // india",
-    videoBadge: "WEB AUDIO · MP4",
-    installCmd: "git clone https://github.com/ranjeet-e/echoes-from-india.git",
-    highlights: ["Physical DSP", "Treatise RAG", "React 19 + FastAPI"],
-    cliLines: [
-      "$ git clone https://github.com/ranjeet-e/echoes-from-india.git",
-      "$ ./start.sh",
-      "-> FastAPI Vision & RAG backend online on :8000",
-      "-> Web Audio Virtual Play Studio live on :3000",
-    ],
-    featured: false,
-  },
-  {
-    slug: "lokl-bite",
-    title: "LOKL BITE",
-    category: "Web",
-    tag: "Hyperlocal Kitchen Directory",
-    oneLiner:
-      "Hyperlocal discovery storefront connecting diners with nearby regional kitchens and curated menu highlights.",
-    dates: "2026",
-    role: "Frontend Developer",
-    problem:
-      "Neighborhood kitchens and regional food makers lack lightweight web storefronts focused on fast menu browsing.",
-    solution:
-      "Built a responsive web interface with structured discovery sections, custom branding, interactive demo playback, and legal compliance pages.",
-    result:
-      "Public web application deployed and accessible directly without authentication.",
-    skillsShown: ["UI Architecture", "Motion Graphics", "Web Deployment"],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
-    liveUrl: "https://lokl-bite.vercel.app",
-    videoUrl: "https://lokl-bite.vercel.app/promo.mp4",
-    windowTitle: "lokl // bite",
-    videoBadge: "HYPERLOCAL · MP4",
-    installCmd: "https://lokl-bite.vercel.app",
-    highlights: ["Regional kitchens", "Custom logo & video", "Public deploy"],
-    cliLines: [
-      "$ curl -sI https://lokl-bite.vercel.app",
-      "HTTP/2 200",
-      "-> Discovery storefront & full-audio video demo ready",
-    ],
-    featured: false,
-  },
-  {
-    slug: "measure-vault",
-    title: "Measure Vault",
-    category: "Web",
-    tag: "Personal Sizing Vault",
-    oneLiner:
-      "Privacy-first body measurement tracker for storing tailored garment dimensions across outfits and time.",
-    dates: "2026",
-    role: "Author",
-    problem:
-      "Keeping accurate tailoring and garment measurements across different cuts and fit notes is error-prone in plain notes.",
-    solution:
-      "Designed a dedicated measurement vault web application with structured sizing profiles, interactive demo intro, and clean navigation.",
-    result:
-      "Live web tool for recording and reviewing personal sizing data with static verification.",
-    skillsShown: ["State Modeling", "Clean UI", "Product Design"],
-    stack: ["TypeScript", "React", "Vite", "Tailwind CSS"],
-    githubUrl: "https://github.com/tyranthOM/body-measurement-vault",
-    liveUrl: "https://measure-vault.vercel.app",
-    videoUrl: "https://measure-vault.vercel.app/promo.mp4",
-    windowTitle: "measure // vault",
-    videoBadge: "TYPESCRIPT · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/body-measurement-vault.git",
-    highlights: ["Sizing profiles", "Garment notes", "Static verified"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/body-measurement-vault.git",
-      "$ npm run build && npm run dev",
-      "-> Personal tailoring & sizing vault initialized",
-    ],
-    featured: false,
-  },
-  {
-    slug: "reimbersment",
-    title: "Reimbersment",
-    category: "Web",
-    tag: "Token-Shared Expense Ledger",
-    oneLiner:
-      "Collaborative expense and reimbursement tracker using token-based sharing links without heavy account onboarding.",
-    dates: "2026",
-    role: "Author",
-    problem:
-      "Small teams and project groups need a straightforward way to log receipts and settle reimbursements via shareable links.",
-    solution:
-      "Implemented a structured expense ledger interface with share-token workflows, interactive product intro, and responsive tables.",
-    result:
-      "Publicly hosted reimbursement ledger built for frictionless review and settlement tracking.",
-    skillsShown: ["Workflow Design", "Frontend Engineering", "Data Tables"],
-    stack: ["TypeScript", "React", "Vite", "Vercel"],
-    githubUrl: "https://github.com/tyranthOM/reimbersment",
-    liveUrl: "https://reimbersment.vercel.app",
-    videoUrl: "https://reimbersment.vercel.app/promo.mp4",
-    windowTitle: "reimbersment // ledger",
-    videoBadge: "LEDGER · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/reimbersment.git",
-    highlights: ["Token sharing", "Expense tables", "Zero onboarding"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/reimbersment.git",
-      "$ npm run dev",
-      "-> Share-token settlement ledger ready",
-    ],
-    featured: false,
-  },
-  {
-    slug: "stickodu",
-    title: "Stickodu",
-    category: "Web",
-    tag: "Peer-to-Peer 3D Game",
-    oneLiner:
-      "Browser-based 3D stick-fighter arena powered by WebGL rendering and peer-to-peer multiplayer networking.",
-    dates: "2026",
-    role: "Creator",
-    problem:
-      "Browser multiplayer action games often require heavy dedicated game servers just to host casual two-player matches.",
-    solution:
-      "Built a real-time 3D stick combat experience running directly in the browser with peer-to-peer session sync and an integrated demo intro.",
-    result:
-      "Zero-install playable web game accessible from a single public URL.",
-    skillsShown: ["3D Web Graphics", "P2P Multiplayer", "Real-Time Loop"],
-    stack: ["Three.js", "WebRTC", "JavaScript", "HTML5"],
-    githubUrl: "https://github.com/tyranthOM/Stickbrawl",
-    liveUrl: "https://stickbrawl-chi.vercel.app",
-    videoUrl: "https://stickbrawl-chi.vercel.app/promo.mp4",
-    windowTitle: "stickodu // 3d",
-    videoBadge: "THREE.JS · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/Stickbrawl.git",
-    highlights: ["Three.js 3D", "WebRTC P2P", "Zero install"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/Stickbrawl.git",
-      "-> WebGL 3D combat loop + WebRTC peer signaling active",
-    ],
-    featured: false,
-  },
-  {
-    slug: "sih-2026-explorer",
-    title: "SIH 2026 Explorer",
-    category: "Web",
-    tag: "226-PS Offline Explorer",
-    oneLiner:
-      "Searchable offline-ready catalog for filtering all 226 Smart India Hackathon problem statements by theme and category.",
-    dates: "2026",
-    role: "Author",
-    problem:
-      "Browsing hundreds of hackathon problem statements in static portals slows down team shortlisting and domain filtering.",
-    solution:
-      "Created a fast client-side explorer with instant search, category filtering, and an integrated walkthrough intro.",
-    result:
-      "Public explorer deployed for fast team discovery across 226 Smart India Hackathon statements.",
-    skillsShown: ["Client-Side Search", "Data Filtering", "Static Web"],
-    stack: ["JavaScript", "HTML5", "CSS3", "Vercel"],
-    githubUrl: "https://github.com/tyranthOM/SIH-2026-PS",
-    liveUrl: "https://sih-2026-ps-one.vercel.app",
-    videoUrl: "https://sih-2026-ps-one.vercel.app/promo.mp4",
-    windowTitle: "sih // 2026",
-    videoBadge: "226 PS · MP4",
-    installCmd: "git clone https://github.com/tyranthOM/SIH-2026-PS.git",
-    highlights: ["226 statements", "Offline search", "Theme filter"],
-    cliLines: [
-      "$ git clone https://github.com/tyranthOM/SIH-2026-PS.git",
-      "-> Indexed all 226 Smart India Hackathon statements offline",
-    ],
     featured: false,
   },
 ];
@@ -555,19 +277,24 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     liveUrl: "https://larochecafe.in",
     caseStudySlug: "cafe-la-roche",
     status: "LIVE",
-    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
-    windowTitle: "laroche // cafe",
-    videoBadge: "SOCKET.IO · MP4",
-    cliLines: [
-      "$ npm run dev",
-      "-> Student storefront & @sakec.ac.in SSO active",
-      "-> Live Socket.IO kitchen token queue connected",
-    ],
+  },
+  {
+    id: "comm-shree-interior",
+    title: "Shree Interior Civil Contractor",
+    client: "Shree Interior · Kalyan-Dombivli",
+    engagementType: "Commercial Website",
+    year: "2026",
+    summary:
+      "Contractor website showcasing Domal aluminium sliding windows, MS safety fabrication, modular kitchen trolleys, and custom wardrobes across Thane & MMR.",
+    impact: "Direct on-site measurement requests & mobile click-to-call leads",
+    stack: ["Responsive Web", "Service Showcase", "Lead Capture"],
+    liveUrl: "https://shree-navy.vercel.app/",
+    status: "LIVE",
   },
   {
     id: "comm-civil-quotation",
     title: "Civil Quotation Maker",
-    client: "Civil Contracting & Site Billing",
+    client: "Shree Interior Civil Contractor",
     engagementType: "Billing & Quotation PWA",
     year: "2026",
     summary:
@@ -576,16 +303,6 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     stack: ["Installable PWA", "PDF Export", "WhatsApp Share"],
     liveUrl: "https://civil-contractor-quotation.vercel.app/",
     status: "LIVE",
-    videoUrl: "/videos/civil-quotation-light.mp4",
-    lightVideoUrl: "/videos/civil-quotation-light.mp4",
-    darkVideoUrl: "/videos/civil-quotation-dark.mp4",
-    windowTitle: "civil // quotation",
-    videoBadge: "PWA · MP4",
-    cliLines: [
-      "$ npm run build",
-      "-> Offline site-estimate ledger & INR calculator ready",
-      "-> 1-click PDF export & WhatsApp dispatch",
-    ],
   },
   {
     id: "comm-ujwala-roadways",
@@ -599,15 +316,5 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     stack: ["Next.js", "Installable PWA", "Loading Invoices"],
     liveUrl: "https://ujwala-roadways.vercel.app/",
     status: "LIVE",
-    videoUrl: "/videos/ujwala-roadways-light.mp4",
-    lightVideoUrl: "/videos/ujwala-roadways-light.mp4",
-    darkVideoUrl: "/videos/ujwala-roadways-dark.mp4",
-    windowTitle: "ujwala // roadways",
-    videoBadge: "NEXT.JS · MP4",
-    cliLines: [
-      "$ npm run build",
-      "-> Loading log, GST Invoice, Freight Dues & OCR active",
-      "-> Local browser persistence with zero server setup",
-    ],
   },
 ];
