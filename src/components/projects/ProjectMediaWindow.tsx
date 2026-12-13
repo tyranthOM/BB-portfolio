@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Play, Terminal, RotateCcw, Sparkles, FileText, ExternalLink } from "lucide-react";
 import { BridgeItLogo } from "@/components/ui/BrandLogos";
@@ -23,42 +23,6 @@ interface ProjectMediaWindowProps {
 }
 
 type WindowTab = "video" | "intro" | "doc" | "cli";
-
-function ScaledIntroFrame({ url, title }: { url: string; title: string }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.24);
-
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const update = () => {
-      const w = el.clientWidth;
-      if (w > 0) setScale(w / 1280);
-    };
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  return (
-    <div ref={boxRef} className="w-full h-full relative overflow-hidden bg-[#07090d]">
-      <iframe
-        key={url}
-        src={url}
-        title={title}
-        loading="lazy"
-        style={{
-          width: 1280,
-          height: 720,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
-        className="border-0 pointer-events-none block"
-      />
-    </div>
-  );
-}
 
 export function ProjectMediaWindow({
   windowTitle,
@@ -187,8 +151,15 @@ export function ProjectMediaWindow({
         </div>
       ) : tab === "intro" && introUrl ? (
         <div>
-          <div className={`${bodyHeightClass} w-full bg-black`}>
-            <ScaledIntroFrame url={introUrl} title={`${windowTitle} interactive intro`} />
+          <div className={`${bodyHeightClass} w-full relative overflow-hidden bg-[#07090d]`}>
+            <iframe
+              key={introUrl}
+              src={introUrl}
+              title={`${windowTitle} interactive intro`}
+              loading="lazy"
+              scrolling="no"
+              className="w-full h-full border-0 block"
+            />
           </div>
           <div className="flex items-center justify-between px-3 py-2 border-t border-slate-800/80 bg-[#0d1118] font-mono text-[10px] text-slate-400">
             <span>Interactive 60fps intro</span>

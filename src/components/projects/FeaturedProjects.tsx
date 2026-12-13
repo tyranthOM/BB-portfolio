@@ -36,8 +36,8 @@ export function FeaturedProjects() {
               key={project.slug}
               className="flex flex-col border border-border bg-card p-6 hover:border-secondary/60 transition-colors shadow-sm"
             >
-              {/* Top Copy Zone - Fixed height on desktop keeps media windows aligned to the exact pixel */}
-              <div className="flex-1 flex flex-col lg:min-h-[224px]">
+              {/* Top Copy Zone - Uniform min-height on desktop keeps media windows aligned to 0px */}
+              <div className="flex-1 flex flex-col lg:min-h-[268px]">
                 <div className="flex items-center justify-between mb-3 gap-2">
                   <span className="mono-tag text-[10px] px-2 py-0.5 border border-border bg-muted/60">
                     {project.tag}
