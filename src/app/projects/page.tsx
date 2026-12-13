@@ -178,16 +178,6 @@ function ShowcaseRow({ project }: { project: Project }) {
 }
 
 export default function ProjectsPage() {
-  const [filter, setFilter] = useState<"ALL" | "AI" | "WEB" | "SYSTEMS">("ALL");
-
-  const filteredProjects = PROJECTS.filter((p) => {
-    if (filter === "ALL") return true;
-    if (filter === "AI") return p.category === "AI";
-    if (filter === "WEB") return p.category === "Web";
-    if (filter === "SYSTEMS") return p.category === "Systems";
-    return true;
-  });
-
   return (
     <>
       <Navbar />
@@ -195,38 +185,19 @@ export default function ProjectsPage() {
       <main className="flex-1 pt-32 pb-24 grid-bg">
         <div className="container mx-auto px-6 max-w-6xl">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 pb-6 border-b border-border">
-            <div>
-              <span className="mono-tag block mb-1">[ PRODUCT &amp; SYSTEMS ARCHIVE ]</span>
-              <h1 className="text-4xl sm:text-5xl font-syne font-extrabold uppercase text-foreground">
-                PROJECTS
-              </h1>
-              <p className="mt-2 text-sm text-muted-foreground font-mono">
-                Showing: {filter} ({filteredProjects.length} of {PROJECTS.length})
-              </p>
-            </div>
-
-            {/* Filter Tabs: All / AI / Web / Systems */}
-            <div className="mt-6 md:mt-0 flex flex-wrap gap-1 p-1 border border-border bg-card">
-              {(["ALL", "AI", "WEB", "SYSTEMS"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setFilter(tab)}
-                  className={`px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    filter === tab
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
+          <div className="mb-4 pb-6 border-b border-border">
+            <span className="mono-tag block mb-1">[ PRODUCT &amp; SYSTEMS ARCHIVE ]</span>
+            <h1 className="text-4xl sm:text-5xl font-syne font-extrabold uppercase text-foreground">
+              PROJECTS
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground font-mono">
+              {PROJECTS.length} shipped products, systems, and research initiatives.
+            </p>
           </div>
 
           {/* 2-Column Split Showcase Rows */}
           <div>
-            {filteredProjects.map((project) => (
+            {PROJECTS.map((project) => (
               <ShowcaseRow key={project.slug} project={project} />
             ))}
           </div>

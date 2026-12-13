@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     "Fintech Operations",
     "Bridge IT",
     "Cafe La Roche",
-    "Aegis-Match",
+    "Krypton-KV",
   ],
-  authors: [{ name: "Om Kundalik Bhalerao" }],
+  authors: [{ name: "Om Bhalerao" }],
   openGraph: {
     title: "Om Bhalerao — AI & Product Builder | Team Lead",
     description: "I build AI-powered products and lead the teams that ship them.",

@@ -65,7 +65,7 @@ export interface CommercialBuild {
 
 export const PERSONAL_INFO = {
   name: "Om Bhalerao",
-  fullName: "Om Kundalik Bhalerao",
+  fullName: "Om Bhalerao",
   headline: "AI & Product Builder | Team Lead",
   tagline: "I build AI-powered products and lead the teams that ship them.",
   heroAsk: "Open to Summer 2027 internships in product, fintech and startup operations.",
@@ -109,7 +109,9 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "WebSockets"],
     liveUrl: "https://larochecafe.in",
     githubUrl: "https://github.com/tyranthOM/la-roche-cafe",
-    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
+    videoUrl: "/videos/laroche-light.mp4",
+    lightVideoUrl: "/videos/laroche-light.mp4",
+    darkVideoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
     windowTitle: "laroche // cafe",
     videoBadge: "SOCKET.IO · MP4",
     installCmd: "git clone https://github.com/tyranthOM/la-roche-cafe.git",
@@ -369,7 +371,9 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     liveUrl: "https://larochecafe.in",
     caseStudySlug: "cafe-la-roche",
     status: "LIVE",
-    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
+    videoUrl: "/videos/laroche-light.mp4",
+    lightVideoUrl: "/videos/laroche-light.mp4",
+    darkVideoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
     windowTitle: "laroche // cafe",
     videoBadge: "SOCKET.IO · MP4",
     cliLines: [
