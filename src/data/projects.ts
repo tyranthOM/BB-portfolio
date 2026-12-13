@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
     category: "Web",
     tag: "CAMPUS CANTEEN PLATFORM",
     oneLiner: "Order during lecture, pick up when it ends.",
-    dates: "Jul 2025 to Sep 2025",
+    dates: "Jul 2026 to Sep 2026",
     role: "Full Stack Web Developer Intern, Partners Beverages and Solutions (Co-built with Ranjeet Epili and Mitansh Jambusariya)",
     problem:
       "Long lunchtime canteen queues eat into students' break time and cause the canteen to lose peak-hour sales.",
@@ -97,8 +97,7 @@ export const PROJECTS: Project[] = [
     tag: "AgriTech & AI Marketplace",
     oneLiner:
       "Farm to boardroom. A marketplace where AI negotiates prices without ever going below the farmer's floor.",
-    dates: "Jan 2025 to Apr 2025",
-    datesNote: "[VERIFY: before Aug 2025 college start; pre-college research proposal]",
+    dates: "Jan 2026 to Apr 2026",
     role: "Team Lead & Research Curator (6-member team across platform development, research and field outreach)",
     problem:
       "Farmers sell through intermediaries who distort prices, and industrial buyers struggle to discover and buy directly.",
@@ -119,7 +118,7 @@ export const PROJECTS: Project[] = [
     tag: "Document Intelligence & CLI",
     oneLiner:
       "Automated document bifurcator and identity engine parsing PDF and Word XML in-browser.",
-    dates: "2025",
+    dates: "2026",
     role: "Creator & Lead Developer",
     problem:
       "Manual multi-page report formatting, academic metadata sanitation, and student tag replacements require tedious repetitive editing across separate PDF and DOCX files.",
@@ -142,7 +141,7 @@ export const PROJECTS: Project[] = [
     tag: "Storage Engine",
     oneLiner:
       "Crash-resilient single-node LSM-tree storage engine for financial ledgers with WAL and Bloom filters.",
-    dates: "2025",
+    dates: "2026",
     role: "Systems Developer",
     problem:
       "High-throughput transactional ledgers require high ingestion rates with strict crash resilience and quick recovery invariants.",
@@ -158,7 +157,7 @@ export const PROJECTS: Project[] = [
 
 export const LEADERSHIP_EXPERIENCE: LeadershipExperience[] = [
   {
-    period: "2025 to Present",
+    period: "2026 to Present",
     role: "Web App Head",
     organization: "SAKEC Pratishtha'27",
     bullets: [
@@ -167,7 +166,7 @@ export const LEADERSHIP_EXPERIENCE: LeadershipExperience[] = [
     ],
   },
   {
-    period: "Aug 2025 to Present",
+    period: "Aug 2026 to Present",
     role: "Database Head",
     organization: "SAKEC Alumni Association",
     bullets: [
@@ -176,7 +175,7 @@ export const LEADERSHIP_EXPERIENCE: LeadershipExperience[] = [
     ],
   },
   {
-    period: "Jul 2025 to Sep 2025",
+    period: "Jul 2026 to Sep 2026",
     role: "Full Stack Web Developer Intern",
     organization: "Partners Beverages and Solutions",
     bullets: [
@@ -185,7 +184,7 @@ export const LEADERSHIP_EXPERIENCE: LeadershipExperience[] = [
     ],
   },
   {
-    period: "Jan 2025 to Apr 2025",
+    period: "Jan 2026 to Apr 2026",
     role: "Team Lead & Research Curator",
     organization: "Bridge IT (Biotech-KISAN Hub Proposal)",
     bullets: [
@@ -232,7 +231,7 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     title: "Cafe La Roche",
     client: "Partners Beverages & Solutions",
     engagementType: "Paid Client Build · ₹17,500",
-    year: "2025",
+    year: "2026",
     summary:
       "Campus canteen pre-ordering app where students order during lectures, pay via Razorpay, and collect on break with live WebSocket kitchen tokens.",
     impact: "Serves 500–700 students daily · Saves ~20 min wait per order",
