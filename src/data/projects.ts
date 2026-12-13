@@ -136,24 +136,6 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    slug: "aegis-match",
-    title: "Aegis-Match",
-    category: "Systems",
-    tag: "Fintech Infrastructure",
-    oneLiner: "C++20 matching engine showing how markets work under the hood.",
-    dates: "2025",
-    role: "Systems Developer",
-    problem:
-      "Financial exchanges demand deterministic, sub-microsecond order execution without garbage collection stalls or runtime heap contention.",
-    solution:
-      "Price-time priority matching, lock-free ring buffers, cache-aligned price ladder, zero heap allocation in the hot path, and FIX 4.4 parser.",
-    result: "380ns P99 order-matching latency [VERIFY: benchmark method and hardware in README].",
-    framing: "Fintech engineering depth. A supporting project showcasing systems rigor.",
-    stack: ["C++20", "POSIX Sockets", "FIX 4.4"],
-    githubUrl: "https://github.com/tyranthOM/aegis-engine",
-    featured: false,
-  },
-  {
     slug: "krypton-kv",
     title: "Krypton-KV",
     category: "Systems",
@@ -170,25 +152,6 @@ export const PROJECTS: Project[] = [
       "Processes 185k entries/sec with sub-12ms crash recovery [VERIFY: benchmark in README].",
     stack: ["C++20", "SkipList", "Bloom Filters", "Write-Ahead Log"],
     githubUrl: "https://github.com/tyranthOM/krypton-kv",
-    featured: false,
-  },
-  {
-    slug: "commitor",
-    title: "Commitor",
-    category: "Systems",
-    tag: "Git Automation Tool",
-    oneLiner: "Python tool that schedules and automates git commits at set times.",
-    dates: "2025",
-    role: "Author",
-    problem:
-      "Manual timestamp synchronization and repetitive commit dispatching across scheduled development tasks.",
-    solution:
-      "Automates git repository workflows and scheduled commits using Python scripting and the GitHub API.",
-    result:
-      "Lightweight CLI utility demonstrating scripting, task scheduling, and direct integration with git internals.",
-    skillsShown: ["Scripting", "Scheduling", "Git & GitHub APIs"],
-    stack: ["Python", "Git API", "Automation CLI"],
-    githubUrl: "https://github.com/tyranthOM/commitor",
     featured: false,
   },
 ];
