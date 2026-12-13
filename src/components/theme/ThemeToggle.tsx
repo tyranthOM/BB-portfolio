@@ -11,7 +11,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       onClick={toggleTheme}
       type="button"
-      className={`relative w-8 h-8 rounded-full flex items-center justify-center border border-border bg-card/80 hover:bg-muted text-foreground transition-all duration-300 cursor-pointer shadow-sm ${className}`}
+      className={`relative w-8 h-8 rounded-sm flex items-center justify-center border border-border bg-card/80 hover:bg-muted text-foreground transition-all duration-300 cursor-pointer shadow-sm ${className}`}
       aria-label="Toggle theme"
       title={`Switch to ${theme === "light" ? "Dark" : "Light"} theme`}
     >

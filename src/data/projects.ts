@@ -18,6 +18,8 @@ export interface Project {
   featured: boolean;
   image?: string;
   videoUrl?: string;
+  lightVideoUrl?: string;
+  darkVideoUrl?: string;
   introUrl?: string;
   docPreview?: {
     subtitle: string;
@@ -53,6 +55,12 @@ export interface CommercialBuild {
   liveUrl?: string;
   caseStudySlug?: string;
   status: "LIVE" | "PENDING_LINK";
+  videoUrl?: string;
+  lightVideoUrl?: string;
+  darkVideoUrl?: string;
+  windowTitle?: string;
+  videoBadge?: string;
+  cliLines?: string[];
 }
 
 export const PERSONAL_INFO = {
@@ -544,24 +552,19 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     liveUrl: "https://larochecafe.in",
     caseStudySlug: "cafe-la-roche",
     status: "LIVE",
-  },
-  {
-    id: "comm-shree-interior",
-    title: "Shree Interior Civil Contractor",
-    client: "Shree Interior · Kalyan-Dombivli",
-    engagementType: "Commercial Website",
-    year: "2026",
-    summary:
-      "Contractor website showcasing Domal aluminium sliding windows, MS safety fabrication, modular kitchen trolleys, and custom wardrobes across Thane & MMR.",
-    impact: "Direct on-site measurement requests & mobile click-to-call leads",
-    stack: ["Responsive Web", "Service Showcase", "Lead Capture"],
-    liveUrl: "https://shree-navy.vercel.app/",
-    status: "LIVE",
+    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
+    windowTitle: "laroche // cafe",
+    videoBadge: "SOCKET.IO · MP4",
+    cliLines: [
+      "$ npm run dev",
+      "-> Student storefront & @sakec.ac.in SSO active",
+      "-> Live Socket.IO kitchen token queue connected",
+    ],
   },
   {
     id: "comm-civil-quotation",
     title: "Civil Quotation Maker",
-    client: "Shree Interior Civil Contractor",
+    client: "Civil Contracting & Site Billing",
     engagementType: "Billing & Quotation PWA",
     year: "2026",
     summary:
@@ -570,6 +573,16 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     stack: ["Installable PWA", "PDF Export", "WhatsApp Share"],
     liveUrl: "https://civil-contractor-quotation.vercel.app/",
     status: "LIVE",
+    videoUrl: "/videos/civil-quotation-light.mp4",
+    lightVideoUrl: "/videos/civil-quotation-light.mp4",
+    darkVideoUrl: "/videos/civil-quotation-dark.mp4",
+    windowTitle: "civil // quotation",
+    videoBadge: "PWA · MP4",
+    cliLines: [
+      "$ npm run build",
+      "-> Offline site-estimate ledger & INR calculator ready",
+      "-> 1-click PDF export & WhatsApp dispatch",
+    ],
   },
   {
     id: "comm-ujwala-roadways",
@@ -583,5 +596,15 @@ export const COMMERCIAL_BUILDS: CommercialBuild[] = [
     stack: ["Next.js", "Installable PWA", "Loading Invoices"],
     liveUrl: "https://ujwala-roadways.vercel.app/",
     status: "LIVE",
+    videoUrl: "/videos/ujwala-roadways-light.mp4",
+    lightVideoUrl: "/videos/ujwala-roadways-light.mp4",
+    darkVideoUrl: "/videos/ujwala-roadways-dark.mp4",
+    windowTitle: "ujwala // roadways",
+    videoBadge: "NEXT.JS · MP4",
+    cliLines: [
+      "$ npm run build",
+      "-> Loading log, GST Invoice, Freight Dues & OCR active",
+      "-> Local browser persistence with zero server setup",
+    ],
   },
 ];
