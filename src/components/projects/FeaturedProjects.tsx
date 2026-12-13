@@ -71,13 +71,15 @@ export function FeaturedProjects() {
                   compact
                   windowTitle={project.windowTitle || `${project.slug} // demo`}
                   videoUrl={project.videoUrl}
+                  lightVideoUrl={project.lightVideoUrl}
+                  darkVideoUrl={project.darkVideoUrl}
                   introUrl={project.introUrl}
                   docPreview={project.docPreview}
                   videoBadge={project.videoBadge}
                   cliLines={project.cliLines}
                 />
 
-                <div className="pt-3 border-t border-border flex flex-wrap gap-1.5 min-h-[54px] content-start">
+                <div className="pt-3 border-t border-border flex flex-wrap gap-1.5 min-h-[66px] content-start">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}

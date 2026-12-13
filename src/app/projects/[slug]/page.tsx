@@ -142,6 +142,8 @@ export default async function ProjectCaseStudyPage({
                 <ProjectMediaWindow
                   windowTitle={project.windowTitle || `${project.slug} // demo`}
                   videoUrl={project.videoUrl}
+                  lightVideoUrl={project.lightVideoUrl}
+                  darkVideoUrl={project.darkVideoUrl}
                   introUrl={project.introUrl}
                   docPreview={project.docPreview}
                   videoBadge={project.videoBadge}
