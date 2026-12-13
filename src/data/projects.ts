@@ -20,7 +20,6 @@ export interface Project {
   videoUrl?: string;
   lightVideoUrl?: string;
   darkVideoUrl?: string;
-  introUrl?: string;
   docPreview?: {
     subtitle: string;
     title: string;
@@ -185,7 +184,6 @@ export const PROJECTS: Project[] = [
     videoUrl: "/videos/iloveswap-light.mp4",
     lightVideoUrl: "/videos/iloveswap-light.mp4",
     darkVideoUrl: "/videos/iloveswap-dark.mp4",
-    introUrl: "https://scamyyy.vercel.app/intro",
     windowTitle: "iloveswap // demo",
     videoBadge: "WASM · MP4",
     installCmd: "git clone https://github.com/tyranthOM/scamyyy.git",

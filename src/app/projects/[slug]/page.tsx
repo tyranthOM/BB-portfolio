@@ -137,14 +137,13 @@ export default async function ProjectCaseStudyPage({
               )}
             </div>
 
-            {(project.videoUrl || project.introUrl || project.docPreview || (project.cliLines && project.cliLines.length > 0)) && (
+            {(project.videoUrl || project.docPreview || (project.cliLines && project.cliLines.length > 0)) && (
               <div className="mt-8">
                 <ProjectMediaWindow
                   windowTitle={project.windowTitle || `${project.slug} // demo`}
                   videoUrl={project.videoUrl}
                   lightVideoUrl={project.lightVideoUrl}
                   darkVideoUrl={project.darkVideoUrl}
-                  introUrl={project.introUrl}
                   docPreview={project.docPreview}
                   videoBadge={project.videoBadge}
                   cliLines={project.cliLines}

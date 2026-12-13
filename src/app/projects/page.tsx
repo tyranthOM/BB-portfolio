@@ -167,7 +167,6 @@ function ShowcaseRow({ project }: { project: Project }) {
           videoUrl={project.videoUrl}
           lightVideoUrl={project.lightVideoUrl}
           darkVideoUrl={project.darkVideoUrl}
-          introUrl={project.introUrl}
           docPreview={project.docPreview}
           videoBadge={project.videoBadge}
           cliLines={project.cliLines}

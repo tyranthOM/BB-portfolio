@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Play, Terminal, RotateCcw, Sparkles, FileText, ExternalLink, Sun, Moon } from "lucide-react";
+import { Play, Terminal, RotateCcw, FileText, Sun, Moon } from "lucide-react";
 import { BridgeItLogo } from "@/components/ui/BrandLogos";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
@@ -18,21 +18,19 @@ interface ProjectMediaWindowProps {
   videoUrl?: string;
   lightVideoUrl?: string;
   darkVideoUrl?: string;
-  introUrl?: string;
   docPreview?: DocPreview;
   videoBadge?: string;
   cliLines?: string[];
   compact?: boolean;
 }
 
-type WindowTab = "video" | "intro" | "doc" | "cli";
+type WindowTab = "video" | "doc" | "cli";
 
 export function ProjectMediaWindow({
   windowTitle,
   videoUrl,
   lightVideoUrl,
   darkVideoUrl,
-  introUrl,
   docPreview,
   videoBadge,
   cliLines = [],
@@ -58,11 +56,9 @@ export function ProjectMediaWindow({
 
   const defaultTab: WindowTab = activeVideoUrl
     ? "video"
-    : introUrl
-      ? "intro"
-      : docPreview
-        ? "doc"
-        : "cli";
+    : docPreview
+      ? "doc"
+      : "cli";
 
   const [tab, setTab] = useState<WindowTab>(defaultTab);
   const [replayKey, setReplayKey] = useState(0);
@@ -113,20 +109,6 @@ export function ProjectMediaWindow({
               Video
             </button>
           )}
-          {introUrl && (
-            <button
-              type="button"
-              onClick={() => setTab("intro")}
-              className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] border rounded-sm transition-colors cursor-pointer ${
-                tab === "intro"
-                  ? "bg-secondary text-white border-secondary font-semibold"
-                  : inactiveTabClass
-              }`}
-            >
-              <Sparkles className="w-2.5 h-2.5" />
-              Intro
-            </button>
-          )}
           {docPreview && (
             <button
               type="button"
@@ -141,7 +123,7 @@ export function ProjectMediaWindow({
               Paper
             </button>
           )}
-          {!activeVideoUrl && !introUrl && !docPreview && (
+          {!activeVideoUrl && !docPreview && (
             <button
               type="button"
               onClick={() => setTab("cli")}
@@ -197,44 +179,6 @@ export function ProjectMediaWindow({
           </div>
           <div className={`flex items-center justify-between px-3 py-2 border-t font-mono text-[10px] ${footerClass}`}>
             <span>Live promo demo ({activeTheme})</span>
-            {introUrl && (
-              <button
-                type="button"
-                onClick={() => setTab("intro")}
-                className="text-secondary hover:underline cursor-pointer"
-              >
-                interactive intro
-              </button>
-            )}
-          </div>
-        </div>
-      ) : tab === "intro" && introUrl ? (
-        <div>
-          <div
-            className={`${bodyHeightClass} w-full relative overflow-hidden ${
-              isLight ? "bg-slate-100" : "bg-[#07090d]"
-            }`}
-          >
-            <iframe
-              key={introUrl}
-              src={introUrl}
-              title={`${windowTitle} interactive intro`}
-              loading="lazy"
-              scrolling="no"
-              className="w-full h-full border-0 block"
-            />
-          </div>
-          <div className={`flex items-center justify-between px-3 py-2 border-t font-mono text-[10px] ${footerClass}`}>
-            <span>Interactive 60fps intro</span>
-            <a
-              href={introUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-secondary hover:underline"
-            >
-              open full screen
-              <ExternalLink className="w-2.5 h-2.5" />
-            </a>
           </div>
         </div>
       ) : tab === "doc" && docPreview ? (
