@@ -293,7 +293,7 @@ export const PROJECTS: Project[] = [
     stack: ["React 19", "TypeScript", "Vite", "FastAPI", "Web Audio API"],
     githubUrl: "https://github.com/ranjeet-e/echoes-from-india",
     liveUrl: "https://echoes-from-india.vercel.app",
-    videoUrl: "https://echoes-from-india.vercel.app/promo.mp4",
+    videoUrl: "https://echoes-of-india-sigma.vercel.app/promo.mp4",
     windowTitle: "echoes // india",
     videoBadge: "WEB AUDIO · MP4",
     installCmd: "git clone https://github.com/ranjeet-e/echoes-from-india.git",

@@ -36,8 +36,8 @@ export function FeaturedProjects() {
               key={project.slug}
               className="flex flex-col border border-border bg-card p-6 hover:border-secondary/60 transition-colors shadow-sm"
             >
-              {/* Top Copy Zone - Flex-1 keeps media windows aligned across columns */}
-              <div className="flex-1 flex flex-col">
+              {/* Top Copy Zone - Fixed height on desktop keeps media windows aligned to the exact pixel */}
+              <div className="flex-1 flex flex-col lg:min-h-[224px]">
                 <div className="flex items-center justify-between mb-3 gap-2">
                   <span className="mono-tag text-[10px] px-2 py-0.5 border border-border bg-muted/60">
                     {project.tag}
@@ -56,11 +56,11 @@ export function FeaturedProjects() {
                   </Link>
                 </h3>
 
-                <p className="mt-3 text-sm text-foreground font-medium font-sans leading-relaxed">
+                <p className="mt-3 text-sm text-foreground font-medium font-sans leading-relaxed line-clamp-3">
                   {project.oneLiner}
                 </p>
 
-                <p className="mt-2 text-xs text-muted-foreground font-sans leading-relaxed">
+                <p className="mt-2 text-xs text-muted-foreground font-sans leading-relaxed line-clamp-3">
                   {project.result}
                 </p>
               </div>
