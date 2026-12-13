@@ -86,7 +86,7 @@ export function Hero() {
               </div>
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-md p-2 border border-border text-center">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-foreground block">
-                  OM KUNDALIK BHALERAO
+                  {PERSONAL_INFO.fullName}
                 </span>
                 <span className="font-mono text-[9px] text-muted-foreground block">
                   B.Tech ECS · Team Lead & AI Product Builder
