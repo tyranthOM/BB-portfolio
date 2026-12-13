@@ -194,6 +194,131 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/tyranthOM/commitor",
     featured: false,
   },
+  {
+    slug: "echoes-of-india",
+    title: "Echoes of India",
+    category: "AI",
+    tag: "AI Acoustic Revival",
+    oneLiner:
+      "Digital museum and Web Audio physical modeling platform reconstructing rare Indian historical instruments.",
+    dates: "2026",
+    role: "Full-Stack & Audio Systems",
+    problem:
+      "Rare and near-extinct Indian musical instruments remain confined to museum displays or classical treatises without accessible interactive sound.",
+    solution:
+      "Pairs a FastAPI vision and RAG service grounded in classical treatises with a React 19 studio and Web Audio procedural synthesis engine.",
+    result:
+      "Interactive cultural archive, virtual play studio, falling-tile rhythm mode, and live demo player deployed on Vercel.",
+    skillsShown: ["Web Audio DSP", "FastAPI & React", "Treatise RAG"],
+    stack: ["React 19", "TypeScript", "Vite", "FastAPI", "Web Audio API"],
+    githubUrl: "https://github.com/tyranthOM/Echos-from-india",
+    liveUrl: "https://echoes-of-india-sigma.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "lokl-bite",
+    title: "LOKL BITE",
+    category: "Web",
+    tag: "Hyperlocal Kitchen Directory",
+    oneLiner:
+      "Hyperlocal discovery storefront connecting diners with nearby regional kitchens and curated menu highlights.",
+    dates: "2026",
+    role: "Frontend Developer",
+    problem:
+      "Neighborhood kitchens and regional food makers lack lightweight web storefronts focused on fast menu browsing.",
+    solution:
+      "Built a responsive web interface with structured discovery sections, custom branding, interactive demo playback, and legal compliance pages.",
+    result:
+      "Public web application deployed and accessible directly without authentication.",
+    skillsShown: ["UI Architecture", "Motion Graphics", "Web Deployment"],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://lokl-bite.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "measure-vault",
+    title: "Measure Vault",
+    category: "Web",
+    tag: "Personal Sizing Vault",
+    oneLiner:
+      "Privacy-first body measurement tracker for storing tailored garment dimensions across outfits and time.",
+    dates: "2026",
+    role: "Author",
+    problem:
+      "Keeping accurate tailoring and garment measurements across different cuts and fit notes is error-prone in plain notes.",
+    solution:
+      "Designed a dedicated measurement vault web application with structured sizing profiles, interactive demo intro, and clean navigation.",
+    result:
+      "Live web tool for recording and reviewing personal sizing data with static verification.",
+    skillsShown: ["State Modeling", "Clean UI", "Product Design"],
+    stack: ["TypeScript", "React", "Vite", "Tailwind CSS"],
+    githubUrl: "https://github.com/tyranthOM/body-measurement-vault",
+    liveUrl: "https://measure-vault.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "reimbersment",
+    title: "Reimbersment",
+    category: "Web",
+    tag: "Token-Shared Expense Ledger",
+    oneLiner:
+      "Collaborative expense and reimbursement tracker using token-based sharing links without heavy account onboarding.",
+    dates: "2026",
+    role: "Author",
+    problem:
+      "Small teams and project groups need a straightforward way to log receipts and settle reimbursements via shareable links.",
+    solution:
+      "Implemented a structured expense ledger interface with share-token workflows, interactive product intro, and responsive tables.",
+    result:
+      "Publicly hosted reimbursement ledger built for frictionless review and settlement tracking.",
+    skillsShown: ["Workflow Design", "Frontend Engineering", "Data Tables"],
+    stack: ["TypeScript", "React", "Vite", "Vercel"],
+    githubUrl: "https://github.com/tyranthOM/reimbersment",
+    liveUrl: "https://reimbersment.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "stickodu",
+    title: "Stickodu",
+    category: "Web",
+    tag: "Peer-to-Peer 3D Game",
+    oneLiner:
+      "Browser-based 3D stick-fighter arena powered by WebGL rendering and peer-to-peer multiplayer networking.",
+    dates: "2026",
+    role: "Creator",
+    problem:
+      "Browser multiplayer action games often require heavy dedicated game servers just to host casual two-player matches.",
+    solution:
+      "Built a real-time 3D stick combat experience running directly in the browser with peer-to-peer session sync and an integrated demo intro.",
+    result:
+      "Zero-install playable web game accessible from a single public URL.",
+    skillsShown: ["3D Web Graphics", "P2P Multiplayer", "Real-Time Loop"],
+    stack: ["Three.js", "WebRTC", "JavaScript", "HTML5"],
+    githubUrl: "https://github.com/tyranthOM/Stickbrawl",
+    liveUrl: "https://stickbrawl-chi.vercel.app",
+    featured: false,
+  },
+  {
+    slug: "sih-2026-explorer",
+    title: "SIH 2026 Explorer",
+    category: "Web",
+    tag: "226-PS Offline Explorer",
+    oneLiner:
+      "Searchable offline-ready catalog for filtering all 226 Smart India Hackathon problem statements by theme and category.",
+    dates: "2026",
+    role: "Author",
+    problem:
+      "Browsing hundreds of hackathon problem statements in static portals slows down team shortlisting and domain filtering.",
+    solution:
+      "Created a fast client-side explorer with instant search, category filtering, and an integrated walkthrough intro.",
+    result:
+      "Public explorer deployed for fast team discovery across 226 Smart India Hackathon statements.",
+    skillsShown: ["Client-Side Search", "Data Filtering", "Static Web"],
+    stack: ["JavaScript", "HTML5", "CSS3", "Vercel"],
+    githubUrl: "https://github.com/tyranthOM/SIH-2026-PS",
+    liveUrl: "https://sih-2026-ps-one.vercel.app",
+    featured: false,
+  },
 ];
 
 export const LEADERSHIP_EXPERIENCE: LeadershipExperience[] = [
