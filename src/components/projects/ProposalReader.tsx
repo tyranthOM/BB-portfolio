@@ -20,7 +20,7 @@ export function ProposalReader({ id }: { id?: string }) {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-syne font-bold text-sm uppercase text-foreground">
-                DBT RESEARCH PROPOSAL — PROJECT X
+                DBT RESEARCH PROPOSAL — BRIDGE IT
               </span>
               <span className="mono-tag text-[9px] px-1.5 py-0.5 border border-border bg-background">
                 READ-ONLY
@@ -67,7 +67,7 @@ export function ProposalReader({ id }: { id?: string }) {
                 RESEARCH PROPOSAL SUBMITTED TO DEPARTMENT OF BIOTECHNOLOGY (DBT)
               </span>
               <h3 className="font-syne font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-foreground">
-                PROJECT X
+                BRIDGE IT
               </h3>
               <p className="font-playfair italic text-base sm:text-lg text-secondary">
                 Restructuring Rural Economics Through Digital Empowerment
@@ -98,7 +98,7 @@ export function ProposalReader({ id }: { id?: string }) {
                 Our overall objective is to design and develop a farmer-first AgriTech platform that helps farmers connect directly with buyers, improves price transparency, reduces dependence on intermediaries, and supports fairer agricultural trade. We aim to build a practical and scalable digital system that is not merely a marketplace, but a complete support mechanism covering listing, negotiation, payment, and adoption under real field conditions.
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                India&apos;s agricultural system is dominated by intermediaries, resulting in farmers receiving only 20–30% of the final value of their produce. The objective of Project X is to close this gap by creating a farmer-first digital marketplace that connects farmers directly with industrial buyers, ensuring transparency, fair pricing, and improved income.
+                India&apos;s agricultural system is dominated by intermediaries, resulting in farmers receiving only 20–30% of the final value of their produce. The objective of Bridge IT is to close this gap by creating a farmer-first digital marketplace that connects farmers directly with industrial buyers, ensuring transparency, fair pricing, and improved income.
               </p>
 
               <div className="p-4 bg-card border border-border space-y-2">
@@ -150,7 +150,7 @@ export function ProposalReader({ id }: { id?: string }) {
                 3. Strategy Statement &amp; Protected Minimum Price
               </h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Project X introduces an integrated AI negotiation chatbox. Companies can initiate price negotiations directly with farmers transparently in real time.
+                Bridge IT introduces an integrated AI negotiation chatbox. Companies can initiate price negotiations directly with farmers transparently in real time.
               </p>
               <div className="p-4 border border-border bg-card space-y-2">
                 <span className="mono-tag text-[10px] block">// CORE INVARIANT: PROTECTED FLOOR PRICE</span>
@@ -175,9 +175,9 @@ export function ProposalReader({ id }: { id?: string }) {
                   <span className="text-muted-foreground">Principal Investigator · SAKEC ECS</span>
                 </div>
                 <div className="p-3 border border-border bg-card sm:col-span-2">
-                  <span className="text-secondary font-bold block mb-1">Om Bhalerao (Research Lead)</span>
+                  <span className="text-secondary font-bold block mb-1">Om Bhalerao (Researcher)</span>
                   <span className="text-muted-foreground">
-                    Heads 6-member student research team across Platform Development, AI &amp; Intelligent Systems, and Farmer Onboarding &amp; Field Outreach.
+                    Platform Development, AI Negotiation Modeling, and Field Outreach Architecture.
                   </span>
                 </div>
               </div>

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { COMMERCIAL_BUILDS } from "@/data/projects";
+import { ProjectMediaWindow } from "@/components/projects/ProjectMediaWindow";
 
 function formatDomain(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -42,29 +43,28 @@ export function CommercialBuildsSection() {
           </Link>
         </div>
 
-        {/* Clean 2x2 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Clean 3-Column Commercial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {COMMERCIAL_BUILDS.map((build, idx) => (
             <article
               key={build.id}
-              className="group flex flex-col justify-between p-7 sm:p-8 border border-border bg-card hover:border-secondary/60 transition-colors"
+              className="group flex flex-col border border-border bg-card p-6 hover:border-secondary/60 transition-colors"
             >
-              <div>
-                {/* 1. Calm Top Meta Row */}
-                <div className="flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground pb-4 border-b border-border/70">
+              {/* Top Details Zone - Fixed min-height aligns video windows across columns */}
+              <div className="flex-1 flex flex-col lg:min-h-[258px]">
+                <div className="flex items-center justify-between gap-3 text-xs font-mono text-muted-foreground pb-3 border-b border-border/70">
                   <span className="truncate">
                     <span className="text-secondary font-bold mr-2">0{idx + 1}</span>
                     {build.client}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-secondary font-semibold shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+                    <span className="w-1.5 h-1.5 bg-secondary inline-block" />
                     {build.year}
                   </span>
                 </div>
 
-                {/* 2. Clear Title + Subtle Domain Link */}
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-xl sm:text-2xl font-syne font-bold text-foreground tracking-tight">
+                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-syne font-bold text-foreground tracking-tight">
                     {build.title}
                   </h3>
                   {build.liveUrl && (
@@ -72,10 +72,10 @@ export function CommercialBuildsSection() {
                       href={build.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-secondary hover:underline shrink-0"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-secondary hover:underline shrink-0"
                     >
                       {formatDomain(build.liveUrl)}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3 h-3" />
                     </a>
                   )}
                 </div>
@@ -84,49 +84,61 @@ export function CommercialBuildsSection() {
                   {build.engagementType}
                 </p>
 
-                {/* 3. High-Readability Summary */}
-                <p className="mt-4 text-sm sm:text-[15px] text-foreground/85 font-sans leading-relaxed">
+                <p className="mt-3 text-sm text-foreground/85 font-sans leading-relaxed line-clamp-3">
                   {build.summary}
                 </p>
 
-                {/* 4. Clean Outcome Line (No Heavy Box) */}
                 {build.impact && (
-                  <div className="mt-4 flex items-start gap-2 text-xs sm:text-sm text-muted-foreground font-sans">
-                    <CheckCircle2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                  <div className="mt-3 flex items-start gap-2 text-xs text-muted-foreground font-sans">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0 mt-0.5" />
                     <span>{build.impact}</span>
                   </div>
                 )}
               </div>
 
-              {/* 5. Minimal Footer: Stack + Direct Action */}
-              <div className="mt-7 pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono text-muted-foreground">
-                  {build.stack.map((tech) => (
-                    <span key={tech}>· {tech}</span>
-                  ))}
-                </div>
+              {/* Aligned Video Window + Stack + CTA */}
+              <div className="mt-5 space-y-4">
+                {(build.videoUrl || build.lightVideoUrl || build.darkVideoUrl) && (
+                  <ProjectMediaWindow
+                    compact
+                    windowTitle={build.windowTitle || build.id}
+                    videoUrl={build.videoUrl}
+                    lightVideoUrl={build.lightVideoUrl}
+                    darkVideoUrl={build.darkVideoUrl}
+                    videoBadge={build.videoBadge}
+                    cliLines={build.cliLines}
+                  />
+                )}
 
-                <div className="flex items-center gap-4 ml-auto">
-                  {build.caseStudySlug && (
-                    <Link
-                      href={`/projects/${build.caseStudySlug}`}
-                      className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      Case Study
-                    </Link>
-                  )}
+                <div className="pt-3 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px] font-mono text-muted-foreground">
+                    {build.stack.map((tech) => (
+                      <span key={tech}>· {tech}</span>
+                    ))}
+                  </div>
 
-                  {build.liveUrl && (
-                    <a
-                      href={build.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
-                    >
-                      Visit
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-3 ml-auto">
+                    {build.caseStudySlug && (
+                      <Link
+                        href={`/projects/${build.caseStudySlug}`}
+                        className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        Case Study
+                      </Link>
+                    )}
+
+                    {build.liveUrl && (
+                      <a
+                        href={build.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                      >
+                        Visit
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </article>

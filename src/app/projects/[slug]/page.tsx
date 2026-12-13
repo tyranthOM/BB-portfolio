@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft, ExternalLink, CheckCircle2, Eye } from "lucide-react";
 import { GithubIcon } from "@/components/ui/SocialIcons";
 import { ProposalReader } from "@/components/projects/ProposalReader";
+import { ProjectMediaWindow } from "@/components/projects/ProjectMediaWindow";
 
 export async function generateStaticParams() {
   return PROJECTS.map((p) => ({
@@ -109,7 +110,18 @@ export default async function ProjectCaseStudyPage({
                   className="inline-flex items-center gap-2 px-4 py-2 border border-primary bg-primary text-primary-foreground font-mono text-xs font-bold uppercase hover:opacity-90 transition-opacity"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  LIVE APPLICATION (larochecafe.in)
+                  LIVE APPLICATION ({new URL(project.liveUrl).hostname})
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-border bg-card text-foreground font-mono text-xs font-bold uppercase hover:bg-muted transition-colors"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  GITHUB REPOSITORY
                 </a>
               )}
               {project.slug === "cafe-la-roche" && (
@@ -124,6 +136,21 @@ export default async function ProjectCaseStudyPage({
                 </a>
               )}
             </div>
+
+            {(project.videoUrl || project.introUrl || project.docPreview || (project.cliLines && project.cliLines.length > 0)) && (
+              <div className="mt-8">
+                <ProjectMediaWindow
+                  windowTitle={project.windowTitle || `${project.slug} // demo`}
+                  videoUrl={project.videoUrl}
+                  lightVideoUrl={project.lightVideoUrl}
+                  darkVideoUrl={project.darkVideoUrl}
+                  introUrl={project.introUrl}
+                  docPreview={project.docPreview}
+                  videoBadge={project.videoBadge}
+                  cliLines={project.cliLines}
+                />
+              </div>
+            )}
           </div>
 
           {/* Structured Founder-Focused Case Study Format: Problem, Users, My Role, Key Decisions, Result */}
