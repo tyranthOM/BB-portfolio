@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     highlights: ["Govt. Research Paper", "DBT Biotech-KISAN", "12 supply chains"],
     docPreview: {
       subtitle: "DBT Biotech-KISAN Research Document",
-      title: "Project X: Protected Price-Floor Framework",
+      title: "Bridge IT: Restructuring Rural Economics",
       meta: "Submitted Proposal Paper · 12 Supply Chains · Hard Margin Constraint",
       href: "/projects/bridge-it#dbt-paper",
     },

@@ -206,33 +206,44 @@ export function ProjectMediaWindow({
       ) : tab === "doc" && docPreview ? (
         <div>
           <div
-            className={`${bodyHeightClass} w-full p-3.5 sm:p-4 bg-[#0b1018] flex flex-col justify-between overflow-hidden`}
+            className={`${bodyHeightClass} w-full bg-[#fafaf8] text-slate-900 p-3.5 sm:p-5 flex flex-col items-center justify-between text-center overflow-hidden`}
           >
-            <div className="flex items-start gap-3">
-              <div className="shrink-0">
-                <BridgeItLogo size={compact ? 38 : 44} />
-              </div>
-              <div className="min-w-0">
-                <span className="inline-block font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-                  {docPreview.subtitle}
-                </span>
-                <h4 className="mt-0.5 font-syne font-bold text-sm sm:text-base text-slate-100 leading-snug line-clamp-2">
-                  {docPreview.title}
+            <div className="w-full max-w-md space-y-1">
+              <div className="flex items-center justify-center gap-2">
+                <BridgeItLogo size={compact ? 22 : 26} />
+                <h4 className="font-playfair italic font-bold text-lg sm:text-xl text-slate-900 tracking-tight">
+                  Bridge IT
                 </h4>
               </div>
+              <p className="font-playfair italic text-[11px] sm:text-xs text-slate-600">
+                Restructuring Rural Economics Through Digital Empowerment
+              </p>
+              <div className="mx-auto w-24 border-t border-slate-400 pt-1" />
+              <p className="font-sans text-[10px] sm:text-[11px] font-semibold text-slate-800">
+                Research Proposal Submitted to Department of Biotechnology (DBT), Govt. of India
+              </p>
             </div>
 
-            <p className="font-mono text-[10px] sm:text-[11px] text-slate-400 leading-snug line-clamp-2">
-              {docPreview.meta}
-            </p>
+            <div className="text-[10px] font-sans text-slate-600 leading-snug space-y-0.5">
+              <p>
+                <strong className="text-slate-800">Institution:</strong> Shah &amp; Anchor Kutchhi Engineering College (SAKEC), Mumbai
+              </p>
+              <p className="hidden sm:block">
+                <strong className="text-slate-800">Principal Investigators:</strong> Dr. Asha Durafe · Ms. SivaNaga Sowjanya Reddy
+              </p>
+              <p>
+                <strong className="text-slate-900">Researcher:</strong>{" "}
+                <span className="font-semibold text-[#0d7a68]">Om Bhalerao</span>
+              </p>
+            </div>
 
             <div>
               <Link
                 href={docPreview.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-secondary/60 bg-secondary/15 text-emerald-300 font-mono text-[11px] font-semibold hover:bg-secondary/25 rounded-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 border border-[#0d7a68] bg-[#0d7a68] text-white font-mono text-[10px] sm:text-[11px] font-semibold hover:bg-[#0a6354] rounded-sm transition-colors"
               >
                 <FileText className="w-3 h-3" />
-                Read Research Paper
+                Read Proposal Paper
               </Link>
             </div>
           </div>
