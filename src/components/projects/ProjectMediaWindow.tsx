@@ -236,32 +236,29 @@ export function ProjectMediaWindow({
       ) : tab === "doc" && docPreview ? (
         <div>
           <div
-            className={`${bodyHeightClass} w-full p-3.5 sm:p-5 flex flex-col items-center justify-between text-center overflow-hidden ${
+            className={`${bodyHeightClass} w-full p-3 sm:p-4 flex flex-col items-center justify-between text-center overflow-hidden ${
               isLight ? "bg-[#fafaf8] text-slate-900" : "bg-[#0d121b] text-slate-100"
             }`}
           >
-            <div className="w-full max-w-md space-y-1">
+            <div className="w-full max-w-md space-y-0.5">
               <div className="flex items-center justify-center gap-2">
-                <BridgeItLogo size={compact ? 22 : 26} />
-                <h4 className="font-playfair italic font-bold text-lg sm:text-xl tracking-tight">
+                <BridgeItLogo size={compact ? 20 : 24} />
+                <h4 className="font-playfair italic font-bold text-base sm:text-lg tracking-tight">
                   Bridge IT
                 </h4>
               </div>
-              <p className={`font-playfair italic text-[11px] sm:text-xs ${isLight ? "text-slate-600" : "text-slate-400"}`}>
+              <p className={`font-playfair italic text-[10px] sm:text-xs leading-tight ${isLight ? "text-slate-600" : "text-slate-400"}`}>
                 Restructuring Rural Economics Through Digital Empowerment
               </p>
-              <div className={`mx-auto w-24 border-t pt-1 ${isLight ? "border-slate-400" : "border-slate-700"}`} />
-              <p className={`font-sans text-[10px] sm:text-[11px] font-semibold ${isLight ? "text-slate-800" : "text-slate-200"}`}>
-                Research Proposal Submitted to Department of Biotechnology (DBT), Govt. of India
+              <div className={`mx-auto w-20 border-t my-1 ${isLight ? "border-slate-300" : "border-slate-700"}`} />
+              <p className={`font-sans text-[10px] font-semibold leading-tight ${isLight ? "text-slate-800" : "text-slate-200"}`}>
+                Research Proposal · DBT, Govt. of India
               </p>
             </div>
 
-            <div className={`text-[10px] font-sans leading-snug space-y-0.5 ${isLight ? "text-slate-600" : "text-slate-400"}`}>
+            <div className={`text-[10px] font-sans leading-tight space-y-0.5 ${isLight ? "text-slate-600" : "text-slate-400"}`}>
               <p>
-                <strong className={isLight ? "text-slate-800" : "text-slate-200"}>Institution:</strong> Shah &amp; Anchor Kutchhi Engineering College (SAKEC), Mumbai
-              </p>
-              <p className="hidden sm:block">
-                <strong className={isLight ? "text-slate-800" : "text-slate-200"}>Principal Investigators:</strong> Dr. Asha Durafe · Ms. SivaNaga Sowjanya Reddy
+                <strong className={isLight ? "text-slate-800" : "text-slate-200"}>Institution:</strong> SAKEC, Mumbai
               </p>
               <p>
                 <strong className={isLight ? "text-slate-900" : "text-white"}>Researcher:</strong>{" "}
@@ -272,7 +269,7 @@ export function ProjectMediaWindow({
             <div>
               <Link
                 href={docPreview.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1 border border-secondary bg-secondary text-white font-mono text-[10px] sm:text-[11px] font-semibold hover:opacity-90 rounded-sm transition-opacity"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-secondary bg-secondary text-white font-mono text-[10px] font-semibold hover:opacity-90 rounded-sm transition-opacity"
               >
                 <FileText className="w-3 h-3" />
                 Read Proposal Paper
