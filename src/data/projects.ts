@@ -17,6 +17,12 @@ export interface Project {
   liveUrl?: string;
   featured: boolean;
   image?: string;
+  videoUrl?: string;
+  videoBadge?: string;
+  windowTitle?: string;
+  installCmd?: string;
+  highlights?: string[];
+  cliLines?: string[];
   skillsShown?: string[];
   note?: string;
 }
@@ -88,6 +94,17 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Razorpay", "WebSockets"],
     liveUrl: "https://larochecafe.in",
     githubUrl: "https://github.com/tyranthOM/la-roche-cafe",
+    videoUrl: "https://la-roche-cafe-cms.vercel.app/promo.mp4",
+    windowTitle: "laroche // cafe",
+    videoBadge: "SOCKET.IO · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/la-roche-cafe.git",
+    highlights: ["SAKEC SSO", "Razorpay tokens", "Live kitchen sync"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/la-roche-cafe.git",
+      "$ npm run dev",
+      "-> Campus storefront ready with @sakec.ac.in verification",
+      "-> Kitchen Socket.IO screen synced for instant pickup tokens",
+    ],
     featured: true,
   },
   {
@@ -110,6 +127,16 @@ export const PROJECTS: Project[] = [
       "Research proposal submitted and pitched to the Biotech-KISAN Hub (DBT, Govt. of India). 12 agricultural supply chains mapped. Working prototype built.",
     stack: ["Python", "AI Negotiation Chatbot", "Multilingual Web"],
     githubUrl: "https://github.com/tyranthOM/Bridge-IT",
+    windowTitle: "bridge // it",
+    videoBadge: "AGRITECH · CLI",
+    installCmd: "git clone https://github.com/tyranthOM/Bridge-IT.git",
+    highlights: ["Min-margin guard", "Multilingual", "12 supply chains"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/Bridge-IT.git",
+      "$ python app.py",
+      "-> Hard floor enforced: cultivation cost + 20-30% margin",
+      "-> Dual farmer/buyer negotiation chatbot active",
+    ],
     featured: true,
   },
   {
@@ -133,6 +160,16 @@ export const PROJECTS: Project[] = [
     stack: ["React", "TypeScript", "PDF.js", "Chrome Extension V3", "JSZip"],
     liveUrl: "https://scamyyy.vercel.app/",
     githubUrl: "https://github.com/tyranthOM/scamyyy",
+    windowTitle: "iloveswap // cli",
+    videoBadge: "WASM · CLI",
+    installCmd: "git clone https://github.com/tyranthOM/scamyyy.git",
+    highlights: ["100% client-side", "no server calls", "OpenXML (.docx)"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/scamyyy.git",
+      "$ npm run dev",
+      "-> PDF.js + OpenXML worker initialized locally",
+      "-> Batch identity swap & ZIP archive export ready",
+    ],
     featured: true,
   },
   {
@@ -151,6 +188,16 @@ export const PROJECTS: Project[] = [
     framing: "Fintech engineering depth. A supporting project showcasing systems rigor.",
     stack: ["C++20", "POSIX Sockets", "FIX 4.4"],
     githubUrl: "https://github.com/tyranthOM/aegis-engine",
+    windowTitle: "aegis // match",
+    videoBadge: "C++20 · FIX 4.4",
+    installCmd: "git clone https://github.com/tyranthOM/aegis-engine.git",
+    highlights: ["Zero heap hot path", "Lock-free ring", "FIX 4.4 parser"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/aegis-engine.git",
+      "$ g++ -std=c++20 -O3 main.cpp -o aegis",
+      "-> Cache-aligned price ladder initialized",
+      "-> Deterministic price-time order matching online",
+    ],
     featured: false,
   },
   {
@@ -173,6 +220,17 @@ export const PROJECTS: Project[] = [
     stack: ["C++20", "WAL + CRC32", "XPRESS", "Arena SkipList", "KST2 SSTables", "Bloom Filters"],
     liveUrl: "https://krypton-kv.vercel.app",
     githubUrl: "https://github.com/tyranthOM/krypton-kv",
+    videoUrl: "https://krypton-kv.vercel.app/promo.mp4",
+    windowTitle: "krypton // kv",
+    videoBadge: "C++20 · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/krypton-kv.git",
+    highlights: ["CRC32 WAL", "322,326 entries/s", "Win32 + POSIX"],
+    cliLines: [
+      "$ g++ -std=c++20 -O2 -DNDEBUG main.cpp -lz -o krypton",
+      "$ ./krypton put ledger txn-0001 \"USD 42.50\"",
+      "$ ./krypton get ledger txn-0001",
+      "USD 42.50",
+    ],
     featured: false,
   },
   {
@@ -192,6 +250,15 @@ export const PROJECTS: Project[] = [
     skillsShown: ["Scripting", "Scheduling", "Git & GitHub APIs"],
     stack: ["Python", "Git API", "Automation CLI"],
     githubUrl: "https://github.com/tyranthOM/commitor",
+    windowTitle: "commitor // cli",
+    videoBadge: "PYTHON · GIT",
+    installCmd: "git clone https://github.com/tyranthOM/commitor.git",
+    highlights: ["Python CLI", "GitHub API", "Scheduled tasks"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/commitor.git",
+      "$ python commitor.py --schedule",
+      "-> Queued scheduled git dispatch via GitHub API",
+    ],
     featured: false,
   },
   {
@@ -213,6 +280,17 @@ export const PROJECTS: Project[] = [
     stack: ["React 19", "TypeScript", "Vite", "FastAPI", "Web Audio API"],
     githubUrl: "https://github.com/tyranthOM/Echos-from-india",
     liveUrl: "https://echoes-of-india-sigma.vercel.app",
+    videoUrl: "https://echoes-of-india-sigma.vercel.app/promo.mp4",
+    windowTitle: "echoes // india",
+    videoBadge: "WEB AUDIO · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/Echos-from-india.git",
+    highlights: ["Physical DSP", "Treatise RAG", "React 19 + FastAPI"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/Echos-from-india.git",
+      "$ ./start.sh",
+      "-> FastAPI Vision & RAG backend online on :8000",
+      "-> Web Audio Virtual Play Studio live on :3000",
+    ],
     featured: false,
   },
   {
@@ -233,6 +311,16 @@ export const PROJECTS: Project[] = [
     skillsShown: ["UI Architecture", "Motion Graphics", "Web Deployment"],
     stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
     liveUrl: "https://lokl-bite.vercel.app",
+    videoUrl: "https://lokl-bite.vercel.app/promo.mp4",
+    windowTitle: "lokl // bite",
+    videoBadge: "HYPERLOCAL · MP4",
+    installCmd: "https://lokl-bite.vercel.app",
+    highlights: ["Regional kitchens", "Custom logo & video", "Public deploy"],
+    cliLines: [
+      "$ curl -sI https://lokl-bite.vercel.app",
+      "HTTP/2 200",
+      "-> Discovery storefront & full-audio video demo ready",
+    ],
     featured: false,
   },
   {
@@ -254,6 +342,16 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "React", "Vite", "Tailwind CSS"],
     githubUrl: "https://github.com/tyranthOM/body-measurement-vault",
     liveUrl: "https://measure-vault.vercel.app",
+    videoUrl: "https://measure-vault.vercel.app/promo.mp4",
+    windowTitle: "measure // vault",
+    videoBadge: "TYPESCRIPT · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/body-measurement-vault.git",
+    highlights: ["Sizing profiles", "Garment notes", "Static verified"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/body-measurement-vault.git",
+      "$ npm run build && npm run dev",
+      "-> Personal tailoring & sizing vault initialized",
+    ],
     featured: false,
   },
   {
@@ -275,6 +373,16 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "React", "Vite", "Vercel"],
     githubUrl: "https://github.com/tyranthOM/reimbersment",
     liveUrl: "https://reimbersment.vercel.app",
+    videoUrl: "https://reimbersment.vercel.app/promo.mp4",
+    windowTitle: "reimbersment // ledger",
+    videoBadge: "LEDGER · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/reimbersment.git",
+    highlights: ["Token sharing", "Expense tables", "Zero onboarding"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/reimbersment.git",
+      "$ npm run dev",
+      "-> Share-token settlement ledger ready",
+    ],
     featured: false,
   },
   {
@@ -296,6 +404,15 @@ export const PROJECTS: Project[] = [
     stack: ["Three.js", "WebRTC", "JavaScript", "HTML5"],
     githubUrl: "https://github.com/tyranthOM/Stickbrawl",
     liveUrl: "https://stickbrawl-chi.vercel.app",
+    videoUrl: "https://stickbrawl-chi.vercel.app/promo.mp4",
+    windowTitle: "stickodu // 3d",
+    videoBadge: "THREE.JS · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/Stickbrawl.git",
+    highlights: ["Three.js 3D", "WebRTC P2P", "Zero install"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/Stickbrawl.git",
+      "-> WebGL 3D combat loop + WebRTC peer signaling active",
+    ],
     featured: false,
   },
   {
@@ -317,6 +434,15 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "HTML5", "CSS3", "Vercel"],
     githubUrl: "https://github.com/tyranthOM/SIH-2026-PS",
     liveUrl: "https://sih-2026-ps-one.vercel.app",
+    videoUrl: "https://sih-2026-ps-one.vercel.app/promo.mp4",
+    windowTitle: "sih // 2026",
+    videoBadge: "226 PS · MP4",
+    installCmd: "git clone https://github.com/tyranthOM/SIH-2026-PS.git",
+    highlights: ["226 statements", "Offline search", "Theme filter"],
+    cliLines: [
+      "$ git clone https://github.com/tyranthOM/SIH-2026-PS.git",
+      "-> Indexed all 226 Smart India Hackathon statements offline",
+    ],
     featured: false,
   },
 ];

@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft, ExternalLink, CheckCircle2, Eye } from "lucide-react";
 import { GithubIcon } from "@/components/ui/SocialIcons";
 import { ProposalReader } from "@/components/projects/ProposalReader";
+import { ProjectMediaWindow } from "@/components/projects/ProjectMediaWindow";
 
 export async function generateStaticParams() {
   return PROJECTS.map((p) => ({
@@ -135,6 +136,17 @@ export default async function ProjectCaseStudyPage({
                 </a>
               )}
             </div>
+
+            {(project.videoUrl || (project.cliLines && project.cliLines.length > 0)) && (
+              <div className="mt-8">
+                <ProjectMediaWindow
+                  windowTitle={project.windowTitle || `${project.slug} // demo`}
+                  videoUrl={project.videoUrl}
+                  videoBadge={project.videoBadge}
+                  cliLines={project.cliLines}
+                />
+              </div>
+            )}
           </div>
 
           {/* Structured Founder-Focused Case Study Format: Problem, Users, My Role, Key Decisions, Result */}

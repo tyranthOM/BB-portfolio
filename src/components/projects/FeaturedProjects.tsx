@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Eye } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
-import { GithubIcon } from "@/components/ui/SocialIcons";
+import { ProjectMediaWindow } from "@/components/projects/ProjectMediaWindow";
 
 export function FeaturedProjects() {
   const featured = PROJECTS.filter((p) => p.featured);
@@ -66,6 +66,17 @@ export function FeaturedProjects() {
                 <p className="mt-2 text-xs text-muted-foreground font-sans leading-relaxed">
                   {project.result}
                 </p>
+
+                {/* Embedded Video / CLI Window */}
+                <div className="mt-4">
+                  <ProjectMediaWindow
+                    compact
+                    windowTitle={project.windowTitle || `${project.slug} // demo`}
+                    videoUrl={project.videoUrl}
+                    videoBadge={project.videoBadge}
+                    cliLines={project.cliLines}
+                  />
+                </div>
 
                 {/* Tech Tags */}
                 <div className="mt-4 pt-3 border-t border-border flex flex-wrap gap-1.5">
