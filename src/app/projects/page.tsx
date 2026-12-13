@@ -165,6 +165,8 @@ function ShowcaseRow({ project }: { project: Project }) {
         <ProjectMediaWindow
           windowTitle={project.windowTitle || `${project.slug} // demo`}
           videoUrl={project.videoUrl}
+          introUrl={project.introUrl}
+          docPreview={project.docPreview}
           videoBadge={project.videoBadge}
           cliLines={project.cliLines}
         />

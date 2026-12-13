@@ -18,6 +18,13 @@ export interface Project {
   featured: boolean;
   image?: string;
   videoUrl?: string;
+  introUrl?: string;
+  docPreview?: {
+    subtitle: string;
+    title: string;
+    meta: string;
+    href: string;
+  };
   videoBadge?: string;
   windowTitle?: string;
   installCmd?: string;
@@ -111,31 +118,36 @@ export const PROJECTS: Project[] = [
     slug: "bridge-it",
     title: "Bridge IT",
     category: "AI",
-    tag: "AgriTech & AI Marketplace",
+    tag: "DBT Research Proposal & Paper",
     oneLiner:
-      "Farm to boardroom. A marketplace where AI negotiates prices without ever going below the farmer's floor.",
+      "Research document and economic model for an AgriTech marketplace protecting the farmer's minimum price floor.",
     dates: "Jan 2025 to Apr 2025",
-    datesNote: "[VERIFY: before Aug 2025 college start; pre-college research proposal]",
-    role: "Team Lead & Research Curator (6-member team across platform development, research and field outreach)",
+    role: "Team Lead & Research Curator (6-member team across platform architecture, research paper, and field outreach)",
     problem:
-      "Farmers sell through intermediaries who distort prices, and industrial buyers struggle to discover and buy directly.",
+      "Farmers sell through intermediaries who distort prices, while industrial buyers lack direct verified farm-gate sourcing.",
     solution:
-      "Dual-portal marketplace (farmer and buyer) with an AI negotiation chatbot, produce listing and digital payments. Multilingual, low-bandwidth support for rural deployment.",
+      "Authored a formal research proposal and technical specification for a dual-portal marketplace with a bounded AI negotiation agent and multilingual support.",
     keyDecisions:
-      "Protected minimum price. The floor is cultivation cost plus a 20-30% fair-return margin, enforced as a hard limit during AI negotiation.",
+      "Protected minimum price floor defined formally as cultivation cost plus a 20-30% fair-return margin enforced as a hard constraint.",
     result:
-      "Research proposal submitted and pitched to the Biotech-KISAN Hub (DBT, Govt. of India). 12 agricultural supply chains mapped. Working prototype built.",
-    stack: ["Python", "AI Negotiation Chatbot", "Multilingual Web"],
+      "Research proposal paper submitted to the Biotech-KISAN Hub (DBT, Govt. of India) covering 12 agricultural supply chains, cost-plus-margin logic, and rollout phases.",
+    stack: ["Research Paper", "Python", "DBT Biotech-KISAN"],
     githubUrl: "https://github.com/tyranthOM/Bridge-IT",
-    windowTitle: "bridge // it",
-    videoBadge: "AGRITECH · CLI",
+    windowTitle: "bridge // paper",
+    videoBadge: "RESEARCH DOC",
     installCmd: "git clone https://github.com/tyranthOM/Bridge-IT.git",
-    highlights: ["Min-margin guard", "Multilingual", "12 supply chains"],
+    highlights: ["Govt. Research Paper", "DBT Biotech-KISAN", "12 supply chains"],
+    docPreview: {
+      subtitle: "DBT Biotech-KISAN Research Document",
+      title: "Project X: Protected Price-Floor Framework",
+      meta: "Submitted Proposal Paper · 12 Supply Chains · Hard Margin Constraint",
+      href: "/projects/bridge-it#dbt-paper",
+    },
     cliLines: [
       "$ git clone https://github.com/tyranthOM/Bridge-IT.git",
-      "$ python app.py",
-      "-> Hard floor enforced: cultivation cost + 20-30% margin",
-      "-> Dual farmer/buyer negotiation chatbot active",
+      "-> Research Proposal: Govt. of India DBT Biotech-KISAN Hub",
+      "-> Protected floor formula: cost + 20-30% fair margin",
+      "-> Full paper readable at /projects/bridge-it#dbt-paper",
     ],
     featured: true,
   },
@@ -160,15 +172,16 @@ export const PROJECTS: Project[] = [
     stack: ["React", "TypeScript", "PDF.js", "Chrome Extension V3", "JSZip"],
     liveUrl: "https://scamyyy.vercel.app/",
     githubUrl: "https://github.com/tyranthOM/scamyyy",
-    windowTitle: "iloveswap // cli",
-    videoBadge: "WASM · CLI",
+    introUrl: "https://scamyyy.vercel.app/intro",
+    windowTitle: "iloveswap // intro",
+    videoBadge: "WASM · INTRO",
     installCmd: "git clone https://github.com/tyranthOM/scamyyy.git",
     highlights: ["100% client-side", "no server calls", "OpenXML (.docx)"],
     cliLines: [
       "$ git clone https://github.com/tyranthOM/scamyyy.git",
       "$ npm run dev",
       "-> PDF.js + OpenXML worker initialized locally",
-      "-> Batch identity swap & ZIP archive export ready",
+      "-> Interactive intro live at scamyyy.vercel.app/intro",
     ],
     featured: true,
   },
